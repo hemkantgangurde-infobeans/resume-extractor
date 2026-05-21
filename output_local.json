@@ -1,0 +1,140 @@
+{
+  "personal_information": {
+    "full_name": "Hemkant Gangurde",
+    "current_position": "Sr. Technical Lead",
+    "years_of_experience": "8+",
+    "specialization": "Cloud-Native Solutions Architect"
+  },
+  "overview": "Results-driven Sr. Technical Lead with 8+ years of experience architecting cloud-native solutions for Retail and Telecom. AWS Certified Solutions Architect with expertise in Java, OOP, Data Structures, Algorithms, and Design Patterns. Proficient in J2EE, Spring Boot, JPA, RESTful APIs, and AWS services (EC2, S3, RDS, Lambda, CloudFormation) for scalable and cost-efficient deployments. Skilled in optimizing performance, enhancing system architecture, implementing CI/CD pipelines, and leading legacy modernization initiatives using the Strangler pattern.",
+  "education": [
+    "Masters of Engineering (Computer), Pune University (2017)"
+  ],
+  "skills": [
+    "AWS Certified Solutions Architect",
+    "Java",
+    "OOP",
+    "Data Structures",
+    "Algorithms",
+    "Design Patterns",
+    "J2EE",
+    "Spring Boot",
+    "JPA",
+    "RESTful APIs",
+    "Java 8 (lambdas, Stream API)",
+    "Spring Core",
+    "ORM",
+    "Hibernate",
+    "EC2",
+    "S3",
+    "RDS",
+    "Lambda",
+    "CloudFormation",
+    "CI/CD",
+    "Jenkins",
+    "Docker",
+    "Kafka",
+    "SQL",
+    "Oracle SQL",
+    "SOLID principles",
+    "Factory Design Pattern",
+    "Singleton Design Pattern",
+    "Decorator Design Pattern",
+    "Adapter Design Pattern",
+    "Strategy Design Pattern",
+    "Observer Design Pattern"
+  ],
+  "tools_and_certifications": [
+    "AWS Certified Solutions Architect",
+    "Java",
+    "Spring Boot",
+    "JPA",
+    "Docker",
+    "Jenkins",
+    "Kafka",
+    "CloudFormation",
+    "EC2",
+    "S3",
+    "RDS",
+    "Lambda",
+    "Git",
+    "JUnit",
+    "Mockito",
+    "Oracle SQL"
+  ],
+  "projects": [
+    {
+      "project_name": "Project 1",
+      "period": "2017 - Present",
+      "tools_and_technologies": [
+        "Java",
+        "Spring Boot",
+        "JPA",
+        "AWS (EC2, S3, RDS, Lambda, CloudFormation)",
+        "CI/CD (Jenkins)",
+        "Docker",
+        "Kafka",
+        "Oracle SQL",
+        "Microservices",
+        "SOLID Principles",
+        "Design Patterns",
+        "CI/CD",
+        "Jenkins",
+        "JUnit",
+        "Mockito",
+        "CI/CD",
+        "Docker"
+      ],
+      "team_size": null,
+      "role": "Sr. Technical Lead",
+      "description": "Led a legacy modernization initiative using the Strangler pattern to transition to a cloud-native architecture. Architected scalable cloud solutions on AWS, established a microservices architecture with Spring Boot, implemented design patterns and SOLID principles, leveraged Java 8 features, and automated CI/CD pipelines. Additionally, developed a configuration management service for an OTT platform using a microservice architecture with Spring Boot, optimized API performance, and led code reviews.",
+      "achievements": [
+        "Led legacy modernization initiative using Strangler pattern.",
+        "Architected scalable cloud solutions on AWS.",
+        "Established microservices architecture using Spring Boot.",
+        "Implemented design patterns and adhered to SOLID principles.",
+        "Leveraged Java 8 features (lambdas, Stream API).",
+        "Automated CI/CD pipelines with Jenkins.",
+        "Developed configuration management service for OTT platform.",
+        "Optimized API performance by fine-tuning queries, caching, and non-blocking I/O.",
+        "Led code reviews for high standards in code quality, performance, and security."
+      ]
+    },
+    {
+      "project_name": "Project 2",
+      "period": "2013 - 2014",
+      "tools_and_technologies": [
+        "Spring",
+        "SQL",
+        "Java",
+        "Design Patterns",
+        "Retry Mechanisms",
+        "Circuit Breaker Patterns",
+        "Observer Pattern",
+        "SOLID Principles",
+        "Spring Boot"
+      ],
+      "team_size": null,
+      "role": "Software Engineer",
+      "description": "Enhanced the Order Management System (OMS) by applying SOLID principles for modular and maintainable code design. Developed a monitoring tool for downstream applications using the Observer pattern for real-time health tracking and automated alerts. Increased system resilience by implementing retry mechanisms and circuit breaker patterns for fault-tolerant service interactions. Enhanced the Order Management System (OMS), driving product improvements while applying SOLID principles for modular and maintainable code design. Developed a monitoring tool for downstream applications, employing the Observer pattern for real-time health tracking and automated alerts. Increased system resilience by implementing retry mechanisms and circuit breaker patterns, ensuring fault-tolerant service interactions.",
+      "achievements": [
+        "Increased system resilience by implementing retry mechanisms and circuit breaker patterns, ensuring fault-tolerant service interactions.",
+        "Enhanced Order Management System (OMS) with SOLID principles.",
+        "Enhanced the Order Management System (OMS), driving product improvements while applying SOLID principles for modular and maintainable code design.",
+        "Developed monitoring tool for downstream applications using Observer pattern.",
+        "Developed a monitoring tool for downstream applications, employing the Observer pattern for real-time health tracking and automated alerts.",
+        "Increased system resilience with retry mechanisms and circuit breaker patterns."
+      ]
+    }
+  ],
+  "professional_experiences": [],
+  "languages": [
+    "English",
+    "Hindi",
+    "Marathi"
+  ],
+  "metadata": {
+    "resume_format": "document",
+    "total_pages": 1,
+    "source_file": "unknown"
+  }
+}

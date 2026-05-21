@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+python-multipart
+langgraph
+langchain
+langchain-openai
+langchain-core
+pdfplumber
+jinja2
+weasyprint
+presidio-analyzer
+presidio-anonymizer
+spacy

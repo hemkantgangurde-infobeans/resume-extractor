@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume AI Studio - Professional Resume Extraction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #000000;
+            --primary-hover: #1a1a1a;
+            --primary-light: #333333;
+            --secondary-color: #666666;
+            --success-color: #000000;
+            --success-light: #1a1a1a;
+            --danger-color: #000000;
+            --danger-hover: #1a1a1a;
+            --warning-color: #333333;
+            --info-color: #666666;
+            --text-primary: #000000;
+            --text-secondary: #666666;
+            --text-light: #999999;
+            --bg-light: #f5f5f5;
+            --bg-white: #ffffff;
+            --bg-gradient: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+            --border-color: #e0e0e0;
+            --border-focus: #000000;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            color: var(--text-primary);
+            position: relative;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Animated background particles */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+            33% { transform: translateY(-100px) translateX(100px) scale(1.1); }
+            66% { transform: translateY(100px) translateX(-100px) scale(0.9); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Header */
+        .hero-header {
+            text-align: center;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease-out;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-header .logo {
+            margin-bottom: 20px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-header .logo img {
+            max-width: 180px;
+            max-height: 100px;
+            object-fit: contain;
+        }
+
+        .hero-header h1 {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .hero-header .subtitle {
+            font-size: 1em;
+            font-weight: 400;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow-md);
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--text-primary);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Upload Section */
+        .upload-section {
+            margin-bottom: 30px;
+        }
+
+        .upload-area {
+            border: 2px dashed #cccccc;
+            border-radius: 8px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-area:hover {
+            border-color: var(--text-primary);
+            background: #f5f5f5;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .upload-area.dragover {
+            border-color: var(--text-primary);
+            background: #eeeeee;
+            transform: scale(1.01);
+        }
+
+        .upload-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .upload-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: inline-block;
+            color: var(--text-primary);
+        }
+
+        .upload-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .upload-subtext {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+
+        .upload-supported {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(79, 70, 229, 0.1);
+            padding: 6px 16px;
+            border-radius: 16px;
+            font-size: 0.85em;
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-top: 12px;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .file-info {
+            display: none;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-radius: 8px;
+            color: var(--success-color);
+            font-weight: 500;
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--text-primary);
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            font-size: 1em;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            opacity: 0.6;
+        }
+
+        /* Loader Section */
+        .loader-section {
+            display: none;
+        }
+
+        .loader-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .loader {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .loader-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 8px solid transparent;
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+        }
+
+        .loader-ring:nth-child(2) {
+            width: 80%;
+            height: 80%;
+            top: 10%;
+            left: 10%;
+            border-top-color: var(--secondary-color);
+            animation-delay: -0.3s;
+        }
+
+        .loader-ring:nth-child(3) {
+            width: 60%;
+            height: 60%;
+            top: 20%;
+            left: 20%;
+            border-top-color: var(--success-color);
+            animation-delay: -0.6s;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .loader-subtext {
+            color: var(--text-secondary);
+            font-size: 1.15em;
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .loader-progress {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            opacity: 0.3;
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active {
+            opacity: 1;
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+            transform: translateX(4px);
+        }
+
+        .progress-step.completed {
+            opacity: 0.6;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+        }
+
+        /* Editor Section */
+        .editor-section {
+            display: none;
+        }
+
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .editor-header h2 {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Accordion Styles */
+        .accordion-item {
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            cursor: pointer;
+            background: #fafafa;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .accordion-header:hover {
+            background: #f5f5f5;
+        }
+
+        .accordion-header.active {
+            background: var(--text-primary);
+            color: white;
+            border-bottom: none;
+        }
+
+        .accordion-header.active .accordion-title {
+            color: white;
+        }
+
+        .accordion-header.active .accordion-count {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .accordion-header.active .accordion-icon {
+            color: white;
+        }
+
+        .accordion-title {
+            font-size: 1.05em;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .accordion-title span:first-child {
+            font-size: 1.5em;
+            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));
+        }
+
+        .accordion-count {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-left: 8px;
+        }
+
+        .accordion-icon {
+            font-size: 1.2em;
+            color: var(--text-secondary);
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-content.active {
+            max-height: 5000px;
+        }
+
+        .accordion-body {
+            padding: 20px;
+        }
+
+        /* Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #5f6368;
+            font-weight: 500;
+            font-size: 0.875rem;
+            letter-spacing: 0.01em;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+            color: var(--text-primary);
+        }
+
+        .form-group input:hover,
+        .form-group textarea:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            border-width: 2px;
+            padding: 14px 18px;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1), 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+            transform: translateY(-1px);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .section-divider {
+            margin: 30px 0;
+            border: none;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .array-item {
+            position: relative;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background: transparent;
+            padding: 0;
+            border: none;
+        }
+
+        .array-item:hover {
+            background: transparent;
+        }
+
+        .array-item input,
+        .array-item textarea {
+            flex: 1;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px 18px;
+            background: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .array-item input:hover,
+        .array-item textarea:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.08);
+        }
+
+        .array-item input:focus,
+        .array-item textarea:focus {
+            border-color: var(--primary-color);
+            border-width: 2px;
+            padding: 14px 18px;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1), 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+            transform: translateY(-1px);
+        }
+
+        .array-item .remove-btn {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--border-color);
+            background: white;
+            color: var(--text-primary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.3em;
+            line-height: 1;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            font-weight: 300;
+            position: relative;
+            top: auto;
+            right: auto;
+            transform: none;
+        }
+
+        .array-item .remove-btn:hover {
+            background: var(--text-primary);
+            color: white;
+            border-color: var(--text-primary);
+        }
+
+        .array-item .remove-btn:active {
+            transform: scale(0.95);
+        }
+
+        .add-btn {
+            background: white;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 12px;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .add-btn:hover {
+            background: var(--text-primary);
+            color: white;
+            border-color: var(--text-primary);
+        }
+
+        .actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: #666666;
+        }
+
+        .btn-secondary:hover {
+            background: #4d4d4d;
+        }
+
+        .btn-success {
+            background: var(--text-primary);
+        }
+
+        .btn-success:hover {
+            background: var(--primary-hover);
+        }
+
+        .project-item {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .project-item:hover {
+            border-color: #cbd5e1;
+        }
+
+        /* PDF Preview Modal */
+        .pdf-preview-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .pdf-preview-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pdf-preview-container {
+            width: 90%;
+            height: 90%;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-xl);
+            animation: slideInUp 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pdf-preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-color);
+            background: #fafafa;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .pdf-preview-title {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pdf-preview-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .pdf-preview-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .pdf-preview-btn-download {
+            background: var(--text-primary);
+            color: white;
+        }
+
+        .pdf-preview-btn-download:hover {
+            background: var(--primary-hover);
+            box-shadow: var(--shadow-md);
+        }
+
+        .pdf-preview-btn-close {
+            background: #e5e5e5;
+            color: var(--text-primary);
+        }
+
+        .pdf-preview-btn-close:hover {
+            background: #d4d4d4;
+        }
+
+        .pdf-preview-content {
+            flex: 1;
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .pdf-preview-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
+
+        .pdf-preview-loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .pdf-preview-loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top-color: var(--text-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        /* Workflow Selector */
+        .workflow-selector {
+            margin-bottom: 30px;
+            background: #fafafa;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .workflow-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .workflow-tab {
+            flex: 1;
+            padding: 14px 20px;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .workflow-tab:hover {
+            border-color: var(--text-primary);
+            background: #f9f9f9;
+        }
+
+        .workflow-tab.active {
+            border-color: var(--text-primary);
+            background: var(--text-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .workflow-tab .tab-icon {
+            font-size: 1.3em;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .workflow-tab .tab-title {
+            display: block;
+            font-size: 0.95em;
+        }
+
+        .workflow-tab .tab-description {
+            display: block;
+            font-size: 0.75em;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+
+        .workflow-content {
+            display: none;
+        }
+
+        .workflow-content.active {
+            display: block;
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        /* JSON Paste Section */
+        .json-paste-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .prompt-box {
+            background: #f9f9f9;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .prompt-box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .prompt-box-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .copy-btn {
+            padding: 8px 16px;
+            background: var(--text-primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.85em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-hover);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .copy-btn.copied {
+            background: #059669;
+        }
+
+        .prompt-content {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 16px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.85em;
+            line-height: 1.6;
+            color: var(--text-primary);
+            white-space: pre-wrap;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .json-input-area {
+            margin-top: 20px;
+        }
+
+        .json-input-area label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .json-textarea {
+            width: 100%;
+            min-height: 300px;
+            padding: 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.85em;
+            line-height: 1.5;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        .json-textarea:focus {
+            outline: none;
+            border-color: var(--text-primary);
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .json-textarea.error {
+            border-color: #dc2626;
+            background: #fef2f2;
+        }
+
+        .json-format-help {
+            margin-top: 12px;
+            padding: 12px;
+            background: #eff6ff;
+            border-left: 3px solid #3b82f6;
+            border-radius: 4px;
+            font-size: 0.85em;
+            color: var(--text-secondary);
+        }
+
+        .json-format-help strong {
+            color: var(--text-primary);
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            padding: 16px;
+            font-size: 0.9em;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Model Selector */
+        .model-selector {
+            margin-top: 20px;
+            padding: 16px;
+            background: #fafafa;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .model-selector label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .model-selector select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1em;
+            font-family: 'Inter', sans-serif;
+            background: white;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .model-selector select:hover {
+            border-color: var(--text-primary);
+        }
+
+        .model-selector select:focus {
+            outline: none;
+            border-color: var(--text-primary);
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .model-info {
+            margin-top: 8px;
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Timer Display */
+        .timer-display {
+            margin-top: 24px;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .timer-display .timer-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .timer-display .timer-value {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 0.05em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-display .timer-label {
+            font-size: 0.9em;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-header h1 {
+                font-size: 2.5em;
+            }
+
+            .hero-header .subtitle {
+                font-size: 1.1em;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .editor-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Smooth transitions */
+        .fade-out {
+            animation: fadeOut 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Header -->
+        <div class="hero-header">
+            <div class="logo">
+                <img src="/static/infobeans_logo.png" alt="Infobeans Logo">
+            </div>
+            <h1>Resume AI Studio</h1>
+            <p class="subtitle">Transform your resume with AI-powered extraction and professional formatting</p>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="card upload-section" id="uploadSection">
+            <h2 class="section-title">
+                <span>🚀</span>
+                <span>Choose Your Workflow</span>
+            </h2>
+            
+            <!-- Workflow Selector -->
+            <div class="workflow-selector">
+                <div class="workflow-tabs">
+                    <div class="workflow-tab active" onclick="switchWorkflow('upload')">
+                        <span class="tab-icon">📤</span>
+                        <span class="tab-title">Upload Resume</span>
+                        <span class="tab-description">AI extracts data automatically</span>
+                    </div>
+                    <div class="workflow-tab" onclick="switchWorkflow('json')">
+                        <span class="tab-icon">📋</span>
+                        <span class="tab-title">Paste JSON Data</span>
+                        <span class="tab-description">Use external LLM output</span>
+                    </div>
+                    <div class="workflow-tab" onclick="switchWorkflow('pii')">
+                        <span class="tab-icon">🔒</span>
+                        <span class="tab-title">Privacy Mode</span>
+                        <span class="tab-description">PDF → PII encrypted → LLM → Decrypt</span>
+                    </div>
+                </div>
+                
+                <!-- Upload Workflow -->
+                <div class="workflow-content active" id="uploadWorkflow">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <div class="upload-icon">📄</div>
+                            <div class="upload-text">Click to upload or drag and drop</div>
+                            <div class="upload-subtext">Upload your resume to begin AI-powered extraction</div>
+                            <div class="upload-supported">
+                                <span>✓</span>
+                                <span>PDF files supported</span>
+                            </div>
+                        </div>
+                        <input type="file" id="fileInput" accept=".pdf">
+                    </div>
+                    <div class="file-info" id="fileInfo">
+                        <span>✓</span>
+                        <span id="fileInfoText">File selected</span>
+                    </div>
+                    <div class="model-selector">
+                        <label for="modelSelect">🤖 Select AI Model</label>
+                        <select id="modelSelect">
+                            <option value="gemma3:1b">Gemma 3 (1B) - ⚡ Fastest (~30s)</option>
+                            <option value="llama3.2:3b">Llama 3.2 (3B) - ⚖️ Balanced (~1min)</option>
+                            <option value="llama3:8b">Llama 3 (8B) - 🎯 Accurate (~2min)</option>
+                            <option value="deepseek-r1:8b">DeepSeek R1 (8B) - 🧠 Reasoning (~2min)</option>
+                            <option value="qwen2.5:7b">Qwen 2.5 (7B) - 🔬 Alternative (~2min)</option>
+                            <option value="gpt-oss:20b" selected>GPT-OSS (20B) - 🏆 Best Quality (~1-2min)</option>
+                        </select>
+                        <div class="model-info">
+                            <span>ℹ️</span>
+                            <span>Choose based on your speed vs accuracy preference</span>
+                        </div>
+                    </div>
+                    <button class="btn" id="uploadBtn" disabled>Extract Resume Data →</button>
+                </div>
+                
+                <!-- JSON Paste Workflow -->
+                <div class="workflow-content" id="jsonWorkflow">
+                    <div class="json-paste-section">
+                        <!-- Info Box -->
+                        <div class="info-box">
+                            <div class="info-box-title">
+                                <span>💡</span>
+                                <span>How to use this workflow:</span>
+                            </div>
+                            <ol style="margin: 8px 0 0 20px; padding: 0;">
+                                <li>Copy the prompt template below</li>
+                                <li>Go to ChatGPT, Claude, or any LLM of your choice</li>
+                                <li>Paste the prompt and attach your resume PDF</li>
+                                <li>Copy the JSON output from the LLM</li>
+                                <li>Paste it in the text area below and click "Load JSON Data"</li>
+                            </ol>
+                        </div>
+                        
+                        <!-- LLM Prompt Template -->
+                        <div class="prompt-box">
+                            <div class="prompt-box-header">
+                                <div class="prompt-box-title">
+                                    <span>📝</span>
+                                    <span>LLM Prompt Template (Copy This)</span>
+                                </div>
+                                <button class="copy-btn" onclick="copyPromptToClipboard()">
+                                    <span>📋</span>
+                                    <span id="copyBtnText">Copy Prompt</span>
+                                </button>
+                            </div>
+                            <div class="prompt-content" id="promptContent">Please extract the following information from my resume and return it in this exact JSON format. Ensure all extracted content is polished, professional, grammatically correct, and written in clear, simple language appropriate for a professional resume:
+
+{
+  "personal_information": {
+    "full_name": "[Extract full name]",
+    "current_position": "[Extract current job title/position - ensure professional phrasing]",
+    "years_of_experience": "[Extract experience level, e.g., '5+' - DO NOT include the word 'years']",
+    "specialization": "[Extract main area of expertise - use professional terminology]"
+  },
+  "overview": "[Extract or craft a professional summary in 2-3 polished sentences with perfect grammar, highlighting key strengths and experience. IMPORTANT: Write in FIRST PERSON from the candidate's perspective, NOT third person. Do NOT use the candidate's name. Example: 'Results-driven engineer with 8+ years...' NOT 'John Doe is a professional...']",
+  "education": [
+    "[Degree name only - e.g., 'Bachelor of Science in Computer Science', 'Master of Business Administration']",
+    "[Add more degree names as needed - DO NOT include university/institution or year]"
+  ],
+  "skills": [
+    "[Skill 1 - use proper capitalization and professional terminology]",
+    "[Skill 2]",
+    "[Add all technical skills as separate array items - group related skills logically]"
+  ],
+  "tools_and_certifications": [
+    "[Tool 1 - list all tools first]",
+    "[Tool 2]",
+    "[Certification 1 - list certifications after tools]",
+    "[Certification 2]",
+    "[IMPORTANT: List ALL tools first, then ALL certifications. Do NOT repeat items that appear in the skills section]"
+  ],
+  "projects": [
+    {
+      "project_name": "[Project or Company name]",
+      "role": "[Your role/position - use professional job titles]",
+      "period": "[Time period, e.g., 'Jan 2020 - Dec 2022']",
+      "achievements": [
+        "[Polished achievement statement with metrics if available - ensure proper grammar and punctuation]",
+        "[Professional accomplishment using action verbs - clear and concise]",
+        "[Add all key achievements as separate items - rephrase for clarity and impact if needed]"
+      ]
+    }
+  ],
+  "languages": [
+    "[Language 1 (Proficiency level)]",
+    "[Language 2 (Proficiency level)]",
+    "[If no spoken languages are detected in the resume, use 'English (Fluent)' and 'Hindi (Fluent)' as defaults]"
+  ]
+}
+
+CRITICAL REQUIREMENTS:
+- Return ONLY the JSON object, no additional text before or after
+- Use proper JSON formatting with double quotes
+- Ensure all strings are properly escaped
+- Include all relevant information from the resume
+
+CONTENT QUALITY STANDARDS:
+- All text must be grammatically correct with perfect spelling
+- Use professional, clear, and simple language
+- Rephrase content to be polished and resume-appropriate if needed
+- Use active voice and strong action verbs for achievements
+- Ensure consistency in tense and formatting
+- Remove any informal language or colloquialisms
+- Verify proper capitalization of proper nouns, job titles, and technologies
+- For projects, include professional experience as well
+- Make the content compelling yet honest and professional
+
+SPECIFIC FIELD INSTRUCTIONS:
+- years_of_experience: DO NOT include the word "years" - just the number (e.g., "5+" not "5+ years")
+- education: Include ONLY the degree name, NO university/institution or year
+- tools_and_certifications: List ALL tools FIRST, then ALL certifications. Do NOT duplicate items from skills section
+- skills vs tools_and_certifications: Keep these sections distinct - no repetition between them
+- languages: If no languages detected, default to ["English (Fluent)", "Hindi (Fluent)"]</div>
+                        </div>
+                        
+                        <!-- JSON Input Area -->
+                        <div class="json-input-area">
+                            <label for="jsonInput">
+                                📋 Paste JSON Data from External LLM
+                            </label>
+                            <textarea 
+                                id="jsonInput" 
+                                class="json-textarea" 
+                                placeholder="Paste the JSON output from your LLM here...
+
+Example:
+{
+  &quot;personal_information&quot;: {
+    &quot;full_name&quot;: &quot;John Doe&quot;,
+    ...
+  },
+  ...
+}"
+                            ></textarea>
+                            <div class="json-format-help">
+                                <strong>💡 Tip:</strong> Make sure the JSON is valid and follows the exact structure shown in the prompt template above.
+                            </div>
+                        </div>
+                        
+                        <button class="btn" id="loadJsonBtn" onclick="loadJsonData()">Load JSON Data & Continue to Editor →</button>
+                    </div>
+                </div>
+
+                <!-- ── Workflow 3: Privacy Mode (PDF → Presidio → LLM → Decrypt) ── -->
+                <div class="workflow-content" id="piiWorkflow">
+                    <div class="json-paste-section">
+
+                        <div class="info-box">
+                            <div class="info-box-title"><span>🔒</span> How Privacy Mode works:</div>
+                            <ol style="margin:8px 0 0 20px;padding:0;line-height:1.8;">
+                                <li>Upload your PDF — PII (names, emails, phones, locations) is detected &amp; replaced with tokens like <code>&lt;&lt;PERSON_1&gt;&gt;</code> using Microsoft Presidio</li>
+                                <li>Copy the generated prompt (which already contains your anonymized resume text) to ChatGPT, Claude, or any LLM</li>
+                                <li>The LLM returns JSON while keeping all <code>&lt;&lt;TOKEN&gt;&gt;</code> placeholders intact</li>
+                                <li>Paste the JSON here → click <strong>Decrypt &amp; Load</strong> — your PII is restored <em>locally</em>, never sent to the LLM</li>
+                            </ol>
+                        </div>
+
+                        <!-- Step 1: Upload PDF -->
+                        <div id="piiStep1">
+                            <input type="file" id="piiFileInput" accept=".pdf" style="display:none;">
+                            <div class="upload-area" id="piiUploadArea" style="margin-top:16px;">
+                                <div class="upload-content">
+                                    <div class="upload-icon">🔒</div>
+                                    <div class="upload-text">Click to upload or drag &amp; drop</div>
+                                    <div class="upload-subtext">Your PDF is anonymized on this server — no raw PII is sent to any external service</div>
+                                    <div class="upload-supported"><span>✓</span><span>PDF files supported</span></div>
+                                </div>
+                            </div>
+                            <div class="file-info" id="piiFileInfo" style="display:none;">
+                                <span>✓</span>
+                                <span id="piiFileInfoText">File selected</span>
+                            </div>
+                            <button class="btn" id="piiUploadBtn" disabled onclick="uploadForPiiAnonymize()">
+                                Anonymize PDF &amp; Generate Prompt →
+                            </button>
+                        </div>
+
+                        <!-- Step 2: Copy prompt / paste JSON (shown after anonymization) -->
+                        <div id="piiStep2" style="display:none;">
+
+                            <div class="info-box" id="piiEntitiesSummary" style="background:#f0fdf4;border-color:#86efac;margin-bottom:16px;"></div>
+
+                            <div class="prompt-box">
+                                <div class="prompt-box-header">
+                                    <div class="prompt-box-title">
+                                        <span>🔒</span>
+                                        <span>Privacy-Safe LLM Prompt — copy this entire block to your LLM</span>
+                                    </div>
+                                    <button class="copy-btn" onclick="copyPiiPrompt()">
+                                        <span>📋</span>
+                                        <span id="piiCopyBtnText">Copy Prompt</span>
+                                    </button>
+                                </div>
+                                <div class="prompt-content" id="piiPromptContent" style="max-height:300px;"></div>
+                            </div>
+
+                            <div class="json-input-area" style="margin-top:20px;">
+                                <label for="piiJsonInput">
+                                    📋 Paste JSON from External LLM (tokens like &lt;&lt;PERSON_1&gt;&gt; will be decrypted here)
+                                </label>
+                                <textarea
+                                    id="piiJsonInput"
+                                    class="json-textarea"
+                                    placeholder='Paste the JSON output from the LLM here. It should contain <<PERSON_1>> style tokens — those will be replaced with real values after decryption.'
+                                ></textarea>
+                                <div class="json-format-help">
+                                    <strong>💡 Tip:</strong> The LLM JSON must contain the <code>&lt;&lt;TOKEN&gt;&gt;</code> placeholders as-is. This app will decrypt them back to original values before loading into the editor.
+                                </div>
+                            </div>
+
+                            <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;">
+                                <button class="btn btn-secondary" onclick="resetPiiWorkflow()">← Upload Different PDF</button>
+                                <button class="btn" onclick="decryptAndLoad()">Decrypt &amp; Load Data →</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loader Section -->
+        <div class="card loader-section" id="loaderSection">
+            <div class="loader-container">
+                <div class="loader">
+                    <div class="loader-ring"></div>
+                    <div class="loader-ring"></div>
+                    <div class="loader-ring"></div>
+                </div>
+                <div class="loader-text">Processing Your Resume</div>
+                <div class="loader-subtext">Our AI is carefully analyzing each section of your resume. This typically takes 1-2 minutes for optimal results.</div>
+                <div class="timer-display" id="timerDisplay">
+                    <div class="timer-icon">⏱️</div>
+                    <div class="timer-value" id="timerValue">0s</div>
+                    <div class="timer-label">Elapsed Time</div>
+                </div>
+                <div class="loader-progress" id="loaderProgress">
+                    <div class="progress-step" data-step="1">
+                        <span style="font-size: 1.5em;">📤</span>
+                        <span>Uploading document...</span>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <span style="font-size: 1.5em;">🔍</span>
+                        <span>Extracting text content...</span>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <span style="font-size: 1.5em;">🧠</span>
+                        <span>AI analyzing structure...</span>
+                    </div>
+                    <div class="progress-step" data-step="4">
+                        <span style="font-size: 1.5em;">✨</span>
+                        <span>Formatting data...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Editor Section -->
+        <div class="card editor-section" id="editorSection">
+            <div class="editor-header">
+                <h2>
+                    <span>✏️</span>
+                    <span>Review & Edit</span>
+                </h2>
+            </div>
+            
+            <div id="editorForm"></div>
+
+            <div class="actions">
+                <button class="btn btn-secondary" onclick="startOver()">
+                    ← Start Over
+                </button>
+                <button class="btn btn-success" onclick="generatePDF()">
+                    Generate PDF Preview →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF Preview Modal -->
+    <div class="pdf-preview-modal" id="pdfPreviewModal">
+        <div class="pdf-preview-container">
+            <div class="pdf-preview-header">
+                <div class="pdf-preview-title">
+                    <span>📄</span>
+                    <span>PDF Preview</span>
+                </div>
+                <div class="pdf-preview-actions">
+                    <button class="pdf-preview-btn pdf-preview-btn-download" onclick="downloadCurrentPDF()">
+                        ⬇️ Download PDF
+                    </button>
+                    <button class="pdf-preview-btn pdf-preview-btn-close" onclick="closePDFPreview()">
+                        ✕ Close & Edit
+                    </button>
+                </div>
+            </div>
+            <div class="pdf-preview-content">
+                <div class="pdf-preview-loader" id="pdfPreviewLoader">
+                    <div class="pdf-preview-loader-spinner"></div>
+                    <p>Loading PDF preview...</p>
+                </div>
+                <iframe class="pdf-preview-iframe" id="pdfPreviewIframe" style="display: none;"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedFile = null;
+        let extractedData = null;
+        let loaderStepInterval = null;
+        let timerInterval = null;
+        let startTime = null;
+        let currentWorkflow = 'upload'; // Track current workflow
+        let piiSessionToken = null;     // Workflow 3 — Privacy Mode session token
+
+        // Workflow switching
+        function switchWorkflow(workflow) {
+            currentWorkflow = workflow;
+            
+            // Update tab styles
+            document.querySelectorAll('.workflow-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.closest('.workflow-tab').classList.add('active');
+            
+            // Show/hide workflow content
+            document.querySelectorAll('.workflow-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            if (workflow === 'upload') {
+                document.getElementById('uploadWorkflow').classList.add('active');
+            } else if (workflow === 'json') {
+                document.getElementById('jsonWorkflow').classList.add('active');
+            } else if (workflow === 'pii') {
+                document.getElementById('piiWorkflow').classList.add('active');
+            }
+        }
+
+        // Copy prompt to clipboard
+        async function copyPromptToClipboard() {
+            const promptText = document.getElementById('promptContent').textContent;
+            const copyBtn = document.querySelector('.copy-btn');
+            const copyBtnText = document.getElementById('copyBtnText');
+            
+            try {
+                await navigator.clipboard.writeText(promptText);
+                copyBtn.classList.add('copied');
+                copyBtnText.textContent = '✓ Copied!';
+                
+                setTimeout(() => {
+                    copyBtn.classList.remove('copied');
+                    copyBtnText.textContent = 'Copy Prompt';
+                }, 2000);
+            } catch (err) {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = promptText;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-999999px';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    copyBtn.classList.add('copied');
+                    copyBtnText.textContent = '✓ Copied!';
+                    setTimeout(() => {
+                        copyBtn.classList.remove('copied');
+                        copyBtnText.textContent = 'Copy Prompt';
+                    }, 2000);
+                } catch (err) {
+                    alert('Failed to copy. Please select and copy the text manually.');
+                }
+                document.body.removeChild(textArea);
+            }
+        }
+
+        // Load and validate JSON data
+        function loadJsonData() {
+            const jsonInput = document.getElementById('jsonInput');
+            const jsonText = jsonInput.value.trim();
+            
+            if (!jsonText) {
+                alert('⚠️ Please paste JSON data first!');
+                jsonInput.focus();
+                return;
+            }
+            
+            try {
+                // Parse and validate JSON
+                const jsonData = JSON.parse(jsonText);
+                
+                // Validate required structure
+                if (!jsonData.personal_information) {
+                    throw new Error('Missing "personal_information" field');
+                }
+                if (!jsonData.personal_information.full_name) {
+                    throw new Error('Missing "personal_information.full_name" field');
+                }
+                
+                // Set default values for optional fields
+                extractedData = {
+                    personal_information: jsonData.personal_information || {},
+                    overview: jsonData.overview || '',
+                    education: jsonData.education || [],
+                    skills: jsonData.skills || [],
+                    tools_and_certifications: jsonData.tools_and_certifications || [],
+                    projects: jsonData.projects || [],
+                    languages: jsonData.languages || []
+                };
+                
+                // Anonymize organization/project names (rename to Project 1, Project 2, etc.)
+                if (extractedData.projects && Array.isArray(extractedData.projects)) {
+                    extractedData.projects.forEach((project, idx) => {
+                        if (project && typeof project === 'object') {
+                            project.project_name = `Project ${idx + 1}`;
+                        }
+                    });
+                }
+                
+                // Remove error styling
+                jsonInput.classList.remove('error');
+                
+                // Show success and transition to editor
+                jsonInput.style.borderColor = '#059669';
+                setTimeout(() => {
+                    document.getElementById('uploadSection').classList.add('fade-out');
+                    setTimeout(() => {
+                        document.getElementById('uploadSection').style.display = 'none';
+                        document.getElementById('editorSection').style.display = 'block';
+                        renderEditor(extractedData);
+                    }, 400);
+                }, 300);
+                
+            } catch (error) {
+                // Show error
+                jsonInput.classList.add('error');
+                alert('❌ Invalid JSON Data\n\n' + error.message + '\n\nPlease check the JSON format and try again.\n\nTip: Make sure you copied the complete JSON output from the LLM.');
+                jsonInput.focus();
+            }
+        }
+
+        // Upload area interactions
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileInfoText = document.getElementById('fileInfoText');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const modelSelect = document.getElementById('modelSelect');
+        const timerValue = document.getElementById('timerValue');
+
+        // Timer functions
+        function startTimer() {
+            startTime = Date.now();
+            timerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                updateTimerDisplay(elapsed);
+            }, 100); // Update every 100ms for smooth display
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function updateTimerDisplay(seconds) {
+            if (seconds < 60) {
+                timerValue.textContent = `${seconds}s`;
+            } else {
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                timerValue.textContent = `${mins}m ${secs}s`;
+            }
+        }
+
+        function resetTimer() {
+            stopTimer();
+            timerValue.textContent = '0s';
+            startTime = null;
+        }
+
+        // Accordion toggle function
+        function toggleAccordion(index) {
+            const header = document.querySelector(`[data-accordion="${index}"]`);
+            const content = document.querySelector(`[data-content="${index}"]`);
+            
+            // Check if this section is already active
+            const isActive = header.classList.contains('active');
+            
+            // Close all sections
+            document.querySelectorAll('.accordion-header').forEach(h => h.classList.remove('active'));
+            document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('active'));
+            
+            // If the clicked section was not active, open it
+            if (!isActive) {
+                header.classList.add('active');
+                content.classList.add('active');
+            }
+        }
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0 && files[0].type === 'application/pdf') {
+                handleFileSelect(files[0]);
+            } else {
+                alert('⚠️ Please upload a PDF file');
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        function handleFileSelect(file) {
+            selectedFile = file;
+            fileInfo.style.display = 'flex';
+            fileInfoText.textContent = `${file.name} (${(file.size / 1024).toFixed(2)} KB)`;
+            uploadBtn.disabled = false;
+        }
+
+        // Animated loader steps
+        function startLoaderAnimation() {
+            const steps = document.querySelectorAll('.progress-step');
+            let currentStep = 0;
+
+            // Activate first step immediately
+            steps[0].classList.add('active');
+
+            loaderStepInterval = setInterval(() => {
+                if (currentStep < steps.length) {
+                    steps[currentStep].classList.remove('active');
+                    steps[currentStep].classList.add('completed');
+                    currentStep++;
+                    if (currentStep < steps.length) {
+                        steps[currentStep].classList.add('active');
+                    }
+                } else {
+                    // Reset and loop
+                    currentStep = 0;
+                    steps.forEach(step => {
+                        step.classList.remove('active', 'completed');
+                    });
+                    steps[0].classList.add('active');
+                }
+            }, 3000);
+        }
+
+        function stopLoaderAnimation() {
+            if (loaderStepInterval) {
+                clearInterval(loaderStepInterval);
+                loaderStepInterval = null;
+            }
+            // Reset progress steps
+            document.querySelectorAll('.progress-step').forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+        }
+
+        uploadBtn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+
+            // Get selected model
+            const selectedModel = modelSelect.value;
+
+            // Show loader with animation
+            document.getElementById('uploadSection').classList.add('fade-out');
+            setTimeout(() => {
+                document.getElementById('uploadSection').style.display = 'none';
+                document.getElementById('loaderSection').style.display = 'block';
+                startLoaderAnimation();
+                startTimer(); // Start the timer
+            }, 400);
+
+            const formData = new FormData();
+            formData.append('file', selectedFile);
+            formData.append('model', selectedModel);
+
+            try {
+                const response = await fetch('/extract-resume/', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to extract resume data');
+                }
+
+                extractedData = await response.json();
+                
+                // Stop loader animation and timer
+                stopLoaderAnimation();
+                stopTimer();
+                
+                // Show final time
+                const finalTime = Math.floor((Date.now() - startTime) / 1000);
+                console.log(`✅ Resume extraction completed in ${finalTime} seconds`);
+                
+                // Hide loader, show editor
+                document.getElementById('loaderSection').classList.add('fade-out');
+                setTimeout(() => {
+                    document.getElementById('loaderSection').style.display = 'none';
+                    document.getElementById('editorSection').style.display = 'block';
+                    renderEditor(extractedData);
+                }, 400);
+            } catch (error) {
+                stopLoaderAnimation();
+                stopTimer();
+                alert('❌ Error: ' + error.message);
+                startOver();
+            }
+        });
+
+        function renderEditor(data) {
+            const form = document.getElementById('editorForm');
+            let html = '';
+            let accordionIndex = 0;
+
+            // Personal Information - Always open
+            html += `<div class="accordion-item">
+                <div class="accordion-header active" data-accordion="${accordionIndex}" onclick="toggleAccordion(${accordionIndex})">
+                    <div class="accordion-title">
+                        <span>👤</span> Personal Information
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content active" data-content="${accordionIndex}">
+                    <div class="accordion-body">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="full_name" value="${escapeHtml(data.personal_information.full_name || '')}" placeholder="Enter your full name">
+                            </div>
+                            <div class="form-group">
+                                <label>Current Position</label>
+                                <input type="text" id="current_position" value="${escapeHtml(data.personal_information.current_position || '')}" placeholder="e.g., Senior Software Engineer">
+                            </div>
+                            <div class="form-group">
+                                <label>Years of Experience</label>
+                                <input type="text" id="years_of_experience" value="${escapeHtml(data.personal_information.years_of_experience || '')}" placeholder="e.g., 5+ years">
+                            </div>
+                            <div class="form-group">
+                                <label>Specialization</label>
+                                <input type="text" id="specialization" value="${escapeHtml(data.personal_information.specialization || '')}" placeholder="e.g., Full Stack Development">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+            accordionIndex++;
+
+            // Overview
+            html += `<div class="accordion-item">
+                <div class="accordion-header" data-accordion="${accordionIndex}" onclick="toggleAccordion(${accordionIndex})">
+                    <div class="accordion-title">
+                        <span>📝</span> Professional Overview
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content" data-content="${accordionIndex}">
+                    <div class="accordion-body">
+                        <div class="form-group">
+                            <label>Overview</label>
+                            <textarea id="overview" placeholder="Write a compelling professional summary..." rows="4">${escapeHtml(data.overview || '')}</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+            accordionIndex++;
+
+            // Education
+            html += `<div class="accordion-item">
+                <div class="accordion-header" data-accordion="${accordionIndex}" onclick="toggleAccordion(${accordionIndex})">
+                    <div class="accordion-title">
+                        <span>🎓</span> Education
+                        <span class="accordion-count">(${(data.education || []).length} items)</span>
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content" data-content="${accordionIndex}">
+                    <div class="accordion-body">
+                        <div id="education-container">`;
+            (data.education || []).forEach((edu, idx) => {
+                html += `<div class="array-item">
+                    <button class="remove-btn" onclick="removeItem('education', ${idx})" title="Remove">×</button>
+                    <input type="text" id="education_${idx}" value="${escapeHtml(edu)}" placeholder="Degree, University, Year">
+                </div>`;
+            });
+            html += `</div>
+                        <button class="add-btn" onclick="addEducation()"><span>+</span> Add Education</button>
+                    </div>
+                </div>
+            </div>`;
+            accordionIndex++;
+
+            // Skills
+            html += `<div class="accordion-item">
+                <div class="accordion-header" data-accordion="${accordionIndex}" onclick="toggleAccordion(${accordionIndex})">
+                    <div class="accordion-title">
+                        <span>💡</span> Technical Skills
+                        <span class="accordion-count">(${(data.skills || []).length} items)</span>
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content" data-content="${accordionIndex}">
+                    <div class="accordion-body">
+                        <div id="skills-container">`;
+            (data.skills || []).forEach((skill, idx) => {
+                html += `<div class="array-item">
+                    <button class="remove-btn" onclick="removeItem('skills', ${idx})" title="Remove">×</button>
+                    <input type="text" id="skill_${idx}" value="${escapeHtml(skill)}" placeholder="Skill name">
+                </div>`;
+            });
+            html += `</div>
+                        <button class="add-btn" onclick="addSkill()"><span>+</span> Add Skill</button>
+                    </div>
+                </div>
+            </div>`;
+            accordionIndex++;
+
+            // Tools & Certifications
+            html += `<div class="accordion-item">
+                <div class="accordion-header" data-accordion="${accordionIndex}" onclick="toggleAccordion(${accordionIndex})">
+                    <div class="accordion-title">
+                        <span>🛠️</span> Tools & Certifications
+                        <span class="accordion-count">(${(data.tools_and_certifications || []).length} items)</span>
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content" data-content="${accordionIndex}">
+                    <div class="accordion-body">
+                        <div id="tools-container">`;
+            (data.tools_and_certifications || []).forEach((tool, idx) => {
+                html += `<div class="array-item">
+                    <button class="remove-btn" onclick="removeItem('tools', ${idx})" title="Remove">×</button>
+                    <input type="text" id="tool_${idx}" value="${escapeHtml(tool)}" placeholder="Tool or Certification">
+                </div>`;
+            });
+            html += `</div>
+                        <button class="add-btn" onclick="addTool()"><span>+</span> Add Tool/Certification</button>
+                    </div>
+                </div>
+            </div>`;
+            accordionIndex++;
+
+            // Projects
+            html += `<div class="accordion-item">
+                <div class="accordion-header" data-accordion="${accordionIndex}" onclick="toggleAccordion(${accordionIndex})">
+                    <div class="accordion-title">
+                        <span>💼</span> Professional Experience / Projects
+                        <span class="accordion-count">(${(data.projects || []).length} items)</span>
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content" data-content="${accordionIndex}">
+                    <div class="accordion-body">
+                        <div id="projects-container">`;
+            (data.projects || []).forEach((project, idx) => {
+                html += `<div class="project-item" id="project_${idx}">
+                    <button class="remove-btn" onclick="removeItem('projects', ${idx})" title="Remove">×</button>
+                    <div class="form-group">
+                        <label>Project/Company Name</label>
+                        <input type="text" id="project_name_${idx}" value="${escapeHtml(project.project_name || '')}" placeholder="Project or Company name">
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Role</label>
+                            <input type="text" id="project_role_${idx}" value="${escapeHtml(project.role || '')}" placeholder="Your role/position">
+                        </div>
+                        <div class="form-group">
+                            <label>Period</label>
+                            <input type="text" id="project_period_${idx}" value="${escapeHtml(project.period || '')}" placeholder="e.g., Jan 2020 - Dec 2022">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Key Achievements (one per line)</label>
+                        <textarea id="project_achievements_${idx}" placeholder="• Led team of 5 developers&#10;• Increased performance by 40%" rows="4">${escapeHtml((project.achievements || []).join('\n'))}</textarea>
+                    </div>
+                </div>`;
+            });
+            html += `</div>
+                        <button class="add-btn" onclick="addProject()"><span>+</span> Add Project/Experience</button>
+                    </div>
+                </div>
+            </div>`;
+            accordionIndex++;
+
+            // Languages
+            html += `<div class="accordion-item">
+                <div class="accordion-header" data-accordion="${accordionIndex}" onclick="toggleAccordion(${accordionIndex})">
+                    <div class="accordion-title">
+                        <span>🌐</span> Languages
+                        <span class="accordion-count">(${(data.languages || []).length} items)</span>
+                    </div>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content" data-content="${accordionIndex}">
+                    <div class="accordion-body">
+                        <div id="languages-container">`;
+            (data.languages || []).forEach((lang, idx) => {
+                html += `<div class="array-item">
+                    <button class="remove-btn" onclick="removeItem('languages', ${idx})" title="Remove">×</button>
+                    <input type="text" id="language_${idx}" value="${escapeHtml(lang)}" placeholder="Language (Proficiency)">
+                </div>`;
+            });
+            html += `</div>
+                        <button class="add-btn" onclick="addLanguage()"><span>+</span> Add Language</button>
+                    </div>
+                </div>
+            </div>`;
+
+            form.innerHTML = html;
+            
+            // Scroll to top of editor
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function addEducation() {
+            const container = document.getElementById('education-container');
+            const idx = container.children.length;
+            const div = document.createElement('div');
+            div.className = 'array-item';
+            div.innerHTML = `
+                <button class="remove-btn" onclick="removeItem('education', ${idx})" title="Remove">×</button>
+                <input type="text" id="education_${idx}" value="" placeholder="Degree, University, Year">
+            `;
+            container.appendChild(div);
+            div.querySelector('input').focus();
+        }
+
+        function addSkill() {
+            const container = document.getElementById('skills-container');
+            const idx = container.children.length;
+            const div = document.createElement('div');
+            div.className = 'array-item';
+            div.innerHTML = `
+                <button class="remove-btn" onclick="removeItem('skills', ${idx})" title="Remove">×</button>
+                <input type="text" id="skill_${idx}" value="" placeholder="Skill name">
+            `;
+            container.appendChild(div);
+            div.querySelector('input').focus();
+        }
+
+        function addTool() {
+            const container = document.getElementById('tools-container');
+            const idx = container.children.length;
+            const div = document.createElement('div');
+            div.className = 'array-item';
+            div.innerHTML = `
+                <button class="remove-btn" onclick="removeItem('tools', ${idx})" title="Remove">×</button>
+                <input type="text" id="tool_${idx}" value="" placeholder="Tool or Certification">
+            `;
+            container.appendChild(div);
+            div.querySelector('input').focus();
+        }
+
+        function addLanguage() {
+            const container = document.getElementById('languages-container');
+            const idx = container.children.length;
+            const div = document.createElement('div');
+            div.className = 'array-item';
+            div.innerHTML = `
+                <button class="remove-btn" onclick="removeItem('languages', ${idx})" title="Remove">×</button>
+                <input type="text" id="language_${idx}" value="" placeholder="Language (Proficiency)">
+            `;
+            container.appendChild(div);
+            div.querySelector('input').focus();
+        }
+
+        function addProject() {
+            const container = document.getElementById('projects-container');
+            const idx = container.children.length;
+            const div = document.createElement('div');
+            div.className = 'project-item';
+            div.id = `project_${idx}`;
+            div.innerHTML = `
+                <button class="remove-btn" onclick="removeItem('projects', ${idx})" title="Remove">×</button>
+                <div class="form-group">
+                    <label><span>📁</span> Project/Company Name</label>
+                    <input type="text" id="project_name_${idx}" value="" placeholder="Project or Company name">
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label><span>👔</span> Role</label>
+                        <input type="text" id="project_role_${idx}" value="" placeholder="Your role/position">
+                    </div>
+                    <div class="form-group">
+                        <label><span>📅</span> Period</label>
+                        <input type="text" id="project_period_${idx}" value="" placeholder="e.g., Jan 2020 - Dec 2022">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label><span>🏆</span> Key Achievements (one per line)</label>
+                    <textarea id="project_achievements_${idx}" placeholder="• Led team of 5 developers&#10;• Increased performance by 40%&#10;• Implemented CI/CD pipeline"></textarea>
+                </div>
+            `;
+            container.appendChild(div);
+            div.querySelector('input').focus();
+        }
+
+        function removeItem(type, idx) {
+            let selector;
+            if (type === 'education') selector = `#education_${idx}`;
+            else if (type === 'skills') selector = `#skill_${idx}`;
+            else if (type === 'tools') selector = `#tool_${idx}`;
+            else if (type === 'projects') selector = `#project_${idx}`;
+            else if (type === 'languages') selector = `#language_${idx}`;
+            
+            const element = document.querySelector(selector);
+            if (element) {
+                const parent = element.closest('.array-item, .project-item');
+                parent.style.opacity = '0';
+                parent.style.transform = 'translateX(-20px)';
+                setTimeout(() => parent.remove(), 300);
+            }
+        }
+
+        function collectFormData() {
+            const data = {
+                personal_information: {
+                    full_name: document.getElementById('full_name')?.value || '',
+                    current_position: document.getElementById('current_position')?.value || '',
+                    years_of_experience: document.getElementById('years_of_experience')?.value || '',
+                    specialization: document.getElementById('specialization')?.value || ''
+                },
+                overview: document.getElementById('overview')?.value || '',
+                education: [],
+                skills: [],
+                tools_and_certifications: [],
+                projects: [],
+                languages: []
+            };
+
+            // Collect education
+            document.querySelectorAll('[id^="education_"]').forEach(input => {
+                if (input.value.trim()) data.education.push(input.value.trim());
+            });
+
+            // Collect skills
+            document.querySelectorAll('[id^="skill_"]').forEach(input => {
+                if (input.value.trim()) data.skills.push(input.value.trim());
+            });
+
+            // Collect tools
+            document.querySelectorAll('[id^="tool_"]').forEach(input => {
+                if (input.value.trim()) data.tools_and_certifications.push(input.value.trim());
+            });
+
+            // Collect projects
+            document.querySelectorAll('[id^="project_name_"]').forEach(input => {
+                const idx = input.id.split('_').pop();
+                const achievementsTextarea = document.getElementById(`project_achievements_${idx}`);
+                const achievements = achievementsTextarea ? 
+                    achievementsTextarea.value.split('\n')
+                        .filter(a => a.trim())
+                        .map(a => a.trim()) : [];
+                
+                data.projects.push({
+                    project_name: input.value,
+                    role: document.getElementById(`project_role_${idx}`)?.value || '',
+                    period: document.getElementById(`project_period_${idx}`)?.value || '',
+                    achievements: achievements
+                });
+            });
+
+            // Collect languages
+            document.querySelectorAll('[id^="language_"]').forEach(input => {
+                if (input.value.trim()) data.languages.push(input.value.trim());
+            });
+
+            return data;
+        }
+
+        let currentPDFBlob = null;
+        let currentPDFFilename = null;
+
+        async function generatePDF() {
+            const data = collectFormData();
+
+            // Show PDF preview modal with loader
+            const modal = document.getElementById('pdfPreviewModal');
+            const loader = document.getElementById('pdfPreviewLoader');
+            const iframe = document.getElementById('pdfPreviewIframe');
+            
+            modal.classList.add('active');
+            loader.style.display = 'block';
+            iframe.style.display = 'none';
+
+            try {
+                const response = await fetch('/generate-pdf/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    throw new Error(`Failed to generate PDF: ${errorText}`);
+                }
+
+                // Check content type
+                const contentType = response.headers.get('content-type');
+                const blob = await response.blob();
+                
+                currentPDFBlob = blob;
+                
+                if (contentType.includes('application/pdf')) {
+                    currentPDFFilename = `${(data.personal_information.full_name || 'resume').replace(/[^a-zA-Z0-9]/g, '_')}_professional.pdf`;
+                    
+                    // Display PDF in iframe
+                    const url = window.URL.createObjectURL(blob);
+                    iframe.src = url;
+                    iframe.onload = () => {
+                        loader.style.display = 'none';
+                        iframe.style.display = 'block';
+                    };
+                } else if (contentType.includes('text/html')) {
+                    currentPDFFilename = `${(data.personal_information.full_name || 'resume').replace(/[^a-zA-Z0-9]/g, '_')}_professional.html`;
+                    
+                    // Display HTML in iframe
+                    const url = window.URL.createObjectURL(blob);
+                    iframe.src = url;
+                    iframe.onload = () => {
+                        loader.style.display = 'none';
+                        iframe.style.display = 'block';
+                    };
+                    
+                    // Show info about HTML conversion
+                    setTimeout(() => {
+                        alert('ℹ️ HTML preview shown. To convert to PDF:\n1. Click "Download PDF" button\n2. Open the downloaded HTML file in your browser\n3. Press Cmd+P (Mac) or Ctrl+P (Windows)\n4. Select "Save as PDF"');
+                    }, 500);
+                } else {
+                    throw new Error('Unexpected content type: ' + contentType);
+                }
+            } catch (error) {
+                console.error('PDF Generation Error:', error);
+                alert('❌ Error generating resume: ' + error.message + '\n\nPlease try again or contact support.');
+                closePDFPreview();
+            }
+        }
+
+        function downloadCurrentPDF() {
+            if (!currentPDFBlob || !currentPDFFilename) {
+                alert('No PDF available to download');
+                return;
+            }
+            
+            const url = window.URL.createObjectURL(currentPDFBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = currentPDFFilename;
+            document.body.appendChild(a);
+            a.click();
+            
+            setTimeout(() => {
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+            }, 100);
+            
+            alert('✅ PDF downloaded successfully!');
+        }
+
+        function closePDFPreview() {
+            const modal = document.getElementById('pdfPreviewModal');
+            const iframe = document.getElementById('pdfPreviewIframe');
+            
+            modal.classList.remove('active');
+            iframe.src = '';
+            
+            // Don't clear the blob/filename in case user wants to download again
+            // currentPDFBlob = null;
+            // currentPDFFilename = null;
+        }
+
+        function startOver() {
+            selectedFile = null;
+            extractedData = null;
+            fileInput.value = '';
+            fileInfo.style.display = 'none';
+            uploadBtn.disabled = true;
+            
+            // Reset JSON workflow
+            const jsonInput = document.getElementById('jsonInput');
+            if (jsonInput) {
+                jsonInput.value = '';
+                jsonInput.classList.remove('error');
+                jsonInput.style.borderColor = '';
+            }
+
+            // Reset PII / Privacy Mode workflow
+            piiSessionToken = null;
+            const piiFileInput = document.getElementById('piiFileInput');
+            if (piiFileInput) piiFileInput.value = '';
+            const piiFileInfo = document.getElementById('piiFileInfo');
+            if (piiFileInfo) piiFileInfo.style.display = 'none';
+            const piiUploadBtn = document.getElementById('piiUploadBtn');
+            if (piiUploadBtn) { piiUploadBtn.disabled = true; piiUploadBtn.textContent = 'Anonymize PDF & Generate Prompt →'; }
+            const piiJsonInput = document.getElementById('piiJsonInput');
+            if (piiJsonInput) { piiJsonInput.value = ''; piiJsonInput.classList.remove('error'); piiJsonInput.style.borderColor = ''; }
+            const piiStep1 = document.getElementById('piiStep1');
+            const piiStep2 = document.getElementById('piiStep2');
+            if (piiStep1) piiStep1.style.display = 'block';
+            if (piiStep2) piiStep2.style.display = 'none';
+            
+            // Reset to upload workflow
+            currentWorkflow = 'upload';
+            document.querySelectorAll('.workflow-tab').forEach((tab, idx) => {
+                if (idx === 0) tab.classList.add('active');
+                else tab.classList.remove('active');
+            });
+            document.querySelectorAll('.workflow-content').forEach((content, idx) => {
+                if (idx === 0) content.classList.add('active');
+                else content.classList.remove('active');
+            });
+            
+            stopLoaderAnimation();
+            resetTimer();
+            
+            document.getElementById('uploadSection').style.display = 'block';
+            document.getElementById('loaderSection').style.display = 'none';
+            document.getElementById('editorSection').style.display = 'none';
+            
+            // Reset loader text
+            document.querySelector('.loader-text').textContent = 'Processing Your Resume';
+            document.querySelector('.loader-subtext').textContent = 'Our AI is carefully analyzing each section of your resume. This typically takes 1-2 minutes for optimal results.';
+            
+            // Reset progress steps
+            const progressContainer = document.getElementById('loaderProgress');
+            progressContainer.innerHTML = `
+                <div class="progress-step">
+                    <span style="font-size: 1.5em;">📤</span>
+                    <span>Uploading document...</span>
+                </div>
+                <div class="progress-step">
+                    <span style="font-size: 1.5em;">🔍</span>
+                    <span>Extracting text content...</span>
+                </div>
+                <div class="progress-step">
+                    <span style="font-size: 1.5em;">🧠</span>
+                    <span>AI analyzing structure...</span>
+                </div>
+                <div class="progress-step">
+                    <span style="font-size: 1.5em;">✨</span>
+                    <span>Formatting data...</span>
+                </div>
+            `;
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        // ── Workflow 3: Privacy Mode ─────────────────────────────────────────
+
+        // Wire up PII upload area (drag-and-drop + click)
+        (function () {
+            const piiArea = document.getElementById('piiUploadArea');
+            const piiInput = document.getElementById('piiFileInput');
+            if (!piiArea || !piiInput) return;
+
+            // Stop clicks on the file input from bubbling back to the area
+            // (prevents double-open of file dialog)
+            piiInput.addEventListener('click', (e) => e.stopPropagation());
+
+            piiArea.addEventListener('click', () => piiInput.click());
+
+            piiArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                piiArea.classList.add('dragover');
+            });
+            piiArea.addEventListener('dragleave', () => piiArea.classList.remove('dragover'));
+            piiArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                piiArea.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0 && files[0].type === 'application/pdf') {
+                    handlePiiFileSelect(files[0]);
+                } else {
+                    alert('⚠️ Please upload a PDF file');
+                }
+            });
+            piiInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) handlePiiFileSelect(e.target.files[0]);
+            });
+        })();
+
+        function handlePiiFileSelect(file) {
+            const piiFileInfo = document.getElementById('piiFileInfo');
+            const piiFileInfoText = document.getElementById('piiFileInfoText');
+            const piiUploadBtn = document.getElementById('piiUploadBtn');
+            piiFileInfo.style.display = 'flex';
+            piiFileInfoText.textContent = `${file.name} (${(file.size / 1024).toFixed(2)} KB)`;
+            piiUploadBtn.disabled = false;
+            piiUploadBtn._selectedFile = file; // store on element to avoid extra global
+        }
+
+        async function uploadForPiiAnonymize() {
+            const piiUploadBtn = document.getElementById('piiUploadBtn');
+            const file = piiUploadBtn._selectedFile;
+            if (!file) return;
+
+            piiUploadBtn.disabled = true;
+            piiUploadBtn.textContent = 'Anonymizing PII… please wait';
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('/extract-and-anonymize/', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    const err = await response.json().catch(() => ({ detail: 'Unknown error' }));
+                    throw new Error(err.detail || 'Failed to process PDF');
+                }
+
+                const data = await response.json();
+                piiSessionToken = data.session_token;
+
+                // Populate step 2
+                document.getElementById('piiPromptContent').textContent = data.prompt;
+
+                const entitiesEl = document.getElementById('piiEntitiesSummary');
+                const entityList = (data.entities_found || []).join(', ') || 'None detected';
+                entitiesEl.innerHTML = `<div class="info-box-title"><span>✅</span> Anonymization complete</div>
+                    <p style="margin:4px 0 0"><strong>${data.entity_count}</strong> unique PII value(s) encrypted — 
+                    Types detected: <strong>${entityList}</strong><br>
+                    The prompt below contains your anonymized resume text. Copy it to any LLM.</p>`;
+
+                // Show step 2
+                document.getElementById('piiStep1').style.display = 'none';
+                document.getElementById('piiStep2').style.display = 'block';
+
+            } catch (error) {
+                piiUploadBtn.disabled = false;
+                piiUploadBtn.textContent = 'Anonymize PDF & Generate Prompt →';
+                alert('❌ Error: ' + error.message);
+            }
+        }
+
+        async function copyPiiPrompt() {
+            const promptText = document.getElementById('piiPromptContent').textContent;
+            const btn = document.querySelector('#piiStep2 .copy-btn');
+            const btnText = document.getElementById('piiCopyBtnText');
+
+            try {
+                await navigator.clipboard.writeText(promptText);
+                btn.classList.add('copied');
+                btnText.textContent = '✓ Copied!';
+                setTimeout(() => { btn.classList.remove('copied'); btnText.textContent = 'Copy Prompt'; }, 2000);
+            } catch {
+                const ta = document.createElement('textarea');
+                ta.value = promptText;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    btn.classList.add('copied');
+                    btnText.textContent = '✓ Copied!';
+                    setTimeout(() => { btn.classList.remove('copied'); btnText.textContent = 'Copy Prompt'; }, 2000);
+                } catch {
+                    alert('Failed to copy automatically. Please select and copy manually.');
+                }
+                document.body.removeChild(ta);
+            }
+        }
+
+        async function decryptAndLoad() {
+            const jsonInput = document.getElementById('piiJsonInput');
+            const jsonText = jsonInput.value.trim();
+
+            if (!jsonText) {
+                alert('⚠️ Please paste the JSON from the external LLM first.');
+                jsonInput.focus();
+                return;
+            }
+            if (!piiSessionToken) {
+                alert('⚠️ Session expired. Please re-upload your PDF.');
+                return;
+            }
+
+            let parsedJson;
+            try {
+                parsedJson = JSON.parse(jsonText);
+            } catch (e) {
+                jsonInput.classList.add('error');
+                alert('❌ Invalid JSON: ' + e.message + '\n\nPlease check the JSON and try again.');
+                jsonInput.focus();
+                return;
+            }
+
+            jsonInput.classList.remove('error');
+
+            try {
+                const response = await fetch('/decrypt-resume-json/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ session_token: piiSessionToken, llm_json: parsedJson })
+                });
+
+                if (!response.ok) {
+                    const err = await response.json().catch(() => ({ detail: 'Unknown error' }));
+                    throw new Error(err.detail || 'Failed to decrypt');
+                }
+
+                const decryptedData = await response.json();
+
+                // Build extractedData the same way workflow 2 does
+                extractedData = {
+                    personal_information: decryptedData.personal_information || {},
+                    overview: decryptedData.overview || '',
+                    education: decryptedData.education || [],
+                    skills: decryptedData.skills || [],
+                    tools_and_certifications: decryptedData.tools_and_certifications || [],
+                    projects: decryptedData.projects || [],
+                    languages: decryptedData.languages || []
+                };
+
+                // Anonymize project names (same as workflow 2)
+                if (Array.isArray(extractedData.projects)) {
+                    extractedData.projects.forEach((project, idx) => {
+                        if (project && typeof project === 'object') {
+                            project.project_name = `Project ${idx + 1}`;
+                        }
+                    });
+                }
+
+                // Transition to editor
+                jsonInput.style.borderColor = '#059669';
+                setTimeout(() => {
+                    document.getElementById('uploadSection').classList.add('fade-out');
+                    setTimeout(() => {
+                        document.getElementById('uploadSection').style.display = 'none';
+                        document.getElementById('editorSection').style.display = 'block';
+                        renderEditor(extractedData);
+                    }, 400);
+                }, 300);
+
+            } catch (error) {
+                alert('❌ Decryption error: ' + error.message);
+            }
+        }
+
+        function resetPiiWorkflow() {
+            piiSessionToken = null;
+            const piiUploadBtn = document.getElementById('piiUploadBtn');
+            if (piiUploadBtn) { piiUploadBtn.disabled = true; piiUploadBtn.textContent = 'Anonymize PDF & Generate Prompt →'; delete piiUploadBtn._selectedFile; }
+            const piiFileInput = document.getElementById('piiFileInput');
+            if (piiFileInput) piiFileInput.value = '';
+            const piiFileInfo = document.getElementById('piiFileInfo');
+            if (piiFileInfo) piiFileInfo.style.display = 'none';
+            const piiJsonInput = document.getElementById('piiJsonInput');
+            if (piiJsonInput) { piiJsonInput.value = ''; piiJsonInput.classList.remove('error'); piiJsonInput.style.borderColor = ''; }
+            document.getElementById('piiStep1').style.display = 'block';
+            document.getElementById('piiStep2').style.display = 'none';
+        }
+
+    </script>
+</body>
+</html>

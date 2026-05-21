@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hemkant Gangurde - Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: #ffffff;
+            padding: 48px;
+            line-height: 1.4;
+            font-size: 12px;
+        }
+
+        .subtitle {
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 48px;
+            gap: 24px;
+        }
+
+        .header-left h1 {
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 2px;
+            color: #000;
+        }
+
+        .header-left .subtitle {
+            font-size: 16px;
+            color: #505056;
+            margin-bottom: 8px;
+        }
+
+        .header-left .info {
+            font-size: 12px;
+            color: #505056;
+            font-weight: 300;
+        }
+
+        .header-right {
+            text-align: right;
+            flex-shrink: 0;
+            width: 150px;
+            padding-left: 20px;
+        }
+
+        .header-right .member-text {
+            font-size: 10px;
+            color: #959595;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        .header-right img {
+            height: 48px;
+            max-width: 150px;
+            object-fit: contain;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section h2 {
+            font-size: 14px;
+            font-weight: 300;
+            color: #ea1b3d;
+            margin-bottom: 10px;
+        }
+
+        .section p {
+            color: #505056;
+            font-size: 12px;
+            text-align: left;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        .section p.label {
+            color: #505056;
+            font-weight: 400;
+            margin-bottom: 4px;
+        }
+
+        .section p.value {
+            margin-bottom: 16px;
+        }
+
+        .project-section {
+            margin-bottom: 24px;
+        }
+
+        .responsibilities-list {
+            list-style: disc;
+            color: #505056;
+        }
+
+        .tools-list {
+            list-style: disc;
+            color: #505056;
+        }
+
+        .skills-list {
+            list-style: none;
+            color: #505056;
+        }
+
+        .name {
+            font-weight: 600;
+        }
+
+        .responsibilities-list li {
+            margin-bottom: 4px;
+            text-align: left;
+            line-height: 1.5;
+            font-size: 12px;
+            font-weight: 300;
+            margin-left: 24px;
+        }
+
+        .tools-list li {
+            text-align: left;
+            line-height: 1.5;
+            font-size: 12px;
+            font-weight: 300;
+            margin-left: 24px;
+            margin-bottom: 4px;
+        }
+
+        .skills-list li {
+            text-align: left;
+            line-height: 1.5;
+            font-size: 12px;
+            font-weight: 300;
+            margin-bottom: 4px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 24px 16px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-bottom: 32px;
+            }
+
+            .header-left h1 {
+                font-size: 32px;
+            }
+
+            .header-left .subtitle {
+                font-size: 18px;
+            }
+
+            .header-left .info {
+                font-size: 14px;
+            }
+
+            .header-right {
+                text-align: left;
+                margin-top: 16px;
+            }
+
+            .section {
+                margin-bottom: 24px;
+            }
+
+            .section h2 {
+                font-size: 18px;
+            }
+
+            .section p {
+                font-size: 14px;
+            }
+
+            .responsibilities-list {
+                padding-left: 20px;
+            }
+
+            .responsibilities-list li {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px 12px;
+            }
+
+            .header {
+                margin-bottom: 24px;
+            }
+
+            .header-left h1 {
+                font-size: 28px;
+            }
+
+            .header-left .subtitle {
+                font-size: 16px;
+            }
+
+            .header-left .info {
+                font-size: 13px;
+            }
+
+            .header-right img {
+                height: 36px;
+            }
+
+            .section {
+                margin-bottom: 20px;
+            }
+
+            .section h2 {
+                font-size: 16px;
+                margin-bottom: 10px;
+            }
+
+            .section p {
+                font-size: 13px;
+                line-height: 1.6;
+            }
+
+            .experience-list {
+                padding-left: 18px;
+            }
+
+            .experience-list li {
+                font-size: 13px;
+                margin-bottom: 10px;
+            }
+        }
+
+        .section-container {
+            padding-right: 24px;
+        }
+
+        @media print {
+            body {
+                padding: 48px;
+            }
+
+            .header {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <div>&nbsp;</div>
+                <h1 class="name">Hemkant Gangurde</h1>
+                <p class="subtitle">Sr. Technical Lead</p>
+                <p class="info">8+ years of Industry Experience</p>
+                <p class="info">Cloud-Native Solutions Architect</p>
+            </div>
+            <div class="header-right">
+                <div class="member-text">A PROUD MEMBER OF</div>
+                <img src="./infobeans_logo.png" alt="InfoBeans">
+            </div>
+        </div>
+
+        <!-- Overview -->
+        <div class="section-container">
+            
+            <div class="section">
+                <h2>Overview</h2>
+                <p>Results-driven Sr. Technical Lead with 8+ years of experience architecting cloud-native solutions for Retail and Telecom. AWS Certified Solutions Architect with expertise in Java, OOP, Data Structures, Algorithms, and Design Patterns. Proficient in J2EE, Spring Boot, JPA, RESTful APIs, and AWS services (EC2, S3, RDS, Lambda, CloudFormation) for scalable and cost-efficient deployments. Skilled in optimizing performance, enhancing system architecture, implementing CI/CD pipelines, and leading legacy modernization initiatives using the Strangler pattern.</p>
+            </div>
+            
+
+            <!-- Education & Training -->
+            
+            <div class="section">
+                <h2>Education & Training</h2>
+                
+                <p>Masters of Engineering (Computer), Pune University (2017)</p>
+                
+            </div>
+            
+
+            <!-- Skills -->
+            
+            <div class="section">
+                <h2>Skills</h2>
+                <ul class="skills-list">
+                    
+                    <li>AWS Certified Solutions Architect</li>
+                    
+                    <li>Java</li>
+                    
+                    <li>OOP</li>
+                    
+                    <li>Data Structures</li>
+                    
+                    <li>Algorithms</li>
+                    
+                    <li>Design Patterns</li>
+                    
+                    <li>J2EE</li>
+                    
+                    <li>Spring Boot</li>
+                    
+                    <li>JPA</li>
+                    
+                    <li>RESTful APIs</li>
+                    
+                    <li>Java 8 (lambdas, Stream API)</li>
+                    
+                    <li>Spring Core</li>
+                    
+                    <li>ORM</li>
+                    
+                    <li>Hibernate</li>
+                    
+                    <li>EC2</li>
+                    
+                    <li>S3</li>
+                    
+                    <li>RDS</li>
+                    
+                    <li>Lambda</li>
+                    
+                    <li>CloudFormation</li>
+                    
+                    <li>CI/CD</li>
+                    
+                    <li>Jenkins</li>
+                    
+                    <li>Docker</li>
+                    
+                    <li>Kafka</li>
+                    
+                    <li>SQL</li>
+                    
+                    <li>Oracle SQL</li>
+                    
+                    <li>SOLID principles</li>
+                    
+                    <li>Factory Design Pattern</li>
+                    
+                    <li>Singleton Design Pattern</li>
+                    
+                    <li>Decorator Design Pattern</li>
+                    
+                    <li>Adapter Design Pattern</li>
+                    
+                    <li>Strategy Design Pattern</li>
+                    
+                    <li>Observer Design Pattern</li>
+                    
+                </ul>
+            </div>
+            
+
+            <!-- Tools/Certifications -->
+            
+            <div class="section">
+                <h2>Tools/Certifications</h2>
+                <ul class="tools-list">
+                    
+                    <li>AWS Certified Solutions Architect</li>
+                    
+                    <li>Java</li>
+                    
+                    <li>Spring Boot</li>
+                    
+                    <li>JPA</li>
+                    
+                    <li>Docker</li>
+                    
+                    <li>Jenkins</li>
+                    
+                    <li>Kafka</li>
+                    
+                    <li>CloudFormation</li>
+                    
+                    <li>EC2</li>
+                    
+                    <li>S3</li>
+                    
+                    <li>RDS</li>
+                    
+                    <li>Lambda</li>
+                    
+                    <li>Git</li>
+                    
+                    <li>JUnit</li>
+                    
+                    <li>Mockito</li>
+                    
+                    <li>Oracle SQL</li>
+                    
+                </ul>
+            </div>
+            
+
+            <!-- Projects/Experience -->
+            
+            <div class="section">
+                <h2>Projects/Experience</h2>
+                
+                <div class="project-section">
+                    <p class="label">Project 1</p>
+                    
+                    <p class="value">Sr. Technical Lead</p>
+                    
+
+                    
+                    <p class="label">Duration</p>
+                    <p class="value">2017 - Present</p>
+                    
+
+                    
+                    <p class="label">Role and Responsibilities</p>
+                    <ul class="responsibilities-list">
+                        
+                        <li>Led legacy modernization initiative using Strangler pattern.</li>
+                        
+                        <li>Architected scalable cloud solutions on AWS.</li>
+                        
+                        <li>Established microservices architecture using Spring Boot.</li>
+                        
+                        <li>Implemented design patterns and adhered to SOLID principles.</li>
+                        
+                        <li>Leveraged Java 8 features (lambdas, Stream API).</li>
+                        
+                        <li>Automated CI/CD pipelines with Jenkins.</li>
+                        
+                        <li>Developed configuration management service for OTT platform.</li>
+                        
+                        <li>Optimized API performance by fine-tuning queries, caching, and non-blocking I/O.</li>
+                        
+                        <li>Led code reviews for high standards in code quality, performance, and security.</li>
+                        
+                    </ul>
+                    
+                </div>
+                
+                <div class="project-section">
+                    <p class="label">Project 2</p>
+                    
+                    <p class="value">Software Engineer</p>
+                    
+
+                    
+                    <p class="label">Duration</p>
+                    <p class="value">2013 - 2014</p>
+                    
+
+                    
+                    <p class="label">Role and Responsibilities</p>
+                    <ul class="responsibilities-list">
+                        
+                        <li>Increased system resilience by implementing retry mechanisms and circuit breaker patterns, ensuring fault-tolerant service interactions.</li>
+                        
+                        <li>Enhanced Order Management System (OMS) with SOLID principles.</li>
+                        
+                        <li>Enhanced the Order Management System (OMS), driving product improvements while applying SOLID principles for modular and maintainable code design.</li>
+                        
+                        <li>Developed monitoring tool for downstream applications using Observer pattern.</li>
+                        
+                        <li>Developed a monitoring tool for downstream applications, employing the Observer pattern for real-time health tracking and automated alerts.</li>
+                        
+                        <li>Increased system resilience with retry mechanisms and circuit breaker patterns.</li>
+                        
+                    </ul>
+                    
+                </div>
+                
+            </div>
+            
+
+            <!-- Languages -->
+            
+            <div class="section">
+                <h2>Languages</h2>
+                <ul class="skills-list">
+                    
+                    <li>English</li>
+                    
+                    <li>Hindi</li>
+                    
+                    <li>Marathi</li>
+                    
+                </ul>
+            </div>
+            
+        </div>
+    </div>
+</body>
+
+</html>

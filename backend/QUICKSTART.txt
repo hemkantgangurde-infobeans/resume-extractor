@@ -1,0 +1,164 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║                                                                       ║
+║         🚀 RESUME EXTRACTOR WEB APPLICATION - QUICK START            ║
+║                                                                       ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+📋 PREREQUISITES
+─────────────────
+✓ Python 3.8+
+✓ Ollama installed (ollama.ai)
+✓ A model pulled (e.g., ollama pull gemma3:1b)
+
+⚡ SUPER QUICK START (3 Commands)
+────────────────────────────────────
+cd backend
+./install.sh          # Install everything
+./start.sh           # Start the server
+
+Then open: http://localhost:8000
+
+🎯 WHAT YOU GET
+───────────────
+1. Beautiful web interface for resume upload
+2. AI-powered data extraction (same logic as resume_extractor_local.py)
+3. Editable form to refine extracted data
+4. Professional PDF generation with the same template
+5. One-click download
+
+📝 THE PIPELINE
+───────────────
+Upload PDF → Loader Animation → AI Extracts Data → 
+Edit in Browser → Generate PDF → Download
+
+⏱️  PROCESSING TIME
+──────────────────
+• gemma3:1b      → 30-60 seconds (Fast)
+• llama3.2:3b    → 1-2 minutes (Balanced)
+• llama3:8b      → 2-3 minutes (Accurate)
+• deepseek-r1:8b → 3-5 minutes (Most Accurate)
+
+🎨 USER EXPERIENCE
+──────────────────
+1. Drag & Drop PDF upload
+2. Beautiful loading animation during AI processing
+3. Complete editable form with:
+   • Personal Information
+   • Professional Overview
+   • Education (add/remove entries)
+   • Skills (add/remove)
+   • Tools & Certifications (add/remove)
+   • Projects (inline editing)
+   • Languages (add/remove)
+4. One-click "Generate & Download PDF" button
+5. Professional PDF using final_template.jinja
+
+📚 DOCUMENTATION
+────────────────
+• README.md         → Technical setup & API reference
+• GUIDE.md          → Complete user guide with examples
+• ARCHITECTURE.md   → System design & data flow diagrams
+• PROJECT_SUMMARY.md → Overview of what was built
+
+🛠️  USEFUL COMMANDS
+───────────────────
+# Installation
+./install.sh
+
+# Start server
+./start.sh
+
+# Test setup
+python test_setup.py
+
+# Manual start
+source venv/bin/activate
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+# Check health
+curl http://localhost:8000/health
+
+# Stop server
+Ctrl+C
+
+🔧 CONFIGURATION
+────────────────
+Edit main.py (line ~50) to change model:
+LOCAL_MODEL_NAME = "gemma3:1b"  # Change this
+
+📁 FILE STRUCTURE
+─────────────────
+backend/
+├── main.py                  # FastAPI app (same logic as original)
+├── static/
+│   ├── index.html          # Web interface
+│   └── infobeans_logo.svg  # Logo
+├── requirements.txt         # Dependencies
+├── install.sh              # Setup script
+├── start.sh                # Startup script
+├── test_setup.py           # System check
+├── README.md               # Technical docs
+├── GUIDE.md                # User guide
+├── ARCHITECTURE.md         # System design
+└── PROJECT_SUMMARY.md      # Project overview
+
+Parent Directory:
+└── final_template.jinja     # PDF template (shared with original)
+
+✅ KEY FEATURES
+───────────────
+• Same AI logic as resume_extractor_local.py (line-by-line match)
+• Beautiful, modern web interface
+• Real-time progress indication
+• Fully editable extracted data
+• Professional PDF output
+• No external API calls (100% local)
+• Privacy-first design
+• Well-documented code
+
+🐛 TROUBLESHOOTING
+──────────────────
+Problem: Ollama not connecting
+Solution: ollama serve
+
+Problem: No models found
+Solution: ollama pull gemma3:1b
+
+Problem: Slow processing
+Solution: Use smaller model (gemma3:1b)
+
+Problem: Port 8000 in use
+Solution: uvicorn main:app --reload --port 8080
+
+Problem: WeasyPrint fails
+Solution: Use HTML fallback (browser Print to PDF)
+
+📞 SUPPORT
+──────────
+• Check terminal logs where uvicorn is running
+• Run python test_setup.py to diagnose issues
+• Review documentation in GUIDE.md
+• Check ARCHITECTURE.md for system design
+
+🎊 SUCCESS CHECKLIST
+────────────────────
+□ Ollama running (ollama serve)
+□ Model pulled (ollama pull gemma3:1b)
+□ Dependencies installed (./install.sh)
+□ Server started (./start.sh)
+□ Browser opened to http://localhost:8000
+□ Test PDF uploaded successfully
+□ Data extracted and editable
+□ PDF downloaded successfully
+
+═══════════════════════════════════════════════════════════════════════
+
+                    🎉 YOU'RE ALL SET! 🎉
+                    
+              Open http://localhost:8000 and start
+                  extracting resumes with AI!
+
+═══════════════════════════════════════════════════════════════════════
+
+Built with ❤️ using FastAPI, LangChain, and Ollama
+Same quality output as resume_extractor_local.py, now with a web UI!

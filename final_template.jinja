@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ personal_information.full_name }} - Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: #ffffff;
+            padding: 48px;
+            line-height: 1.4;
+            font-size: 15px;
+        }
+
+        .subtitle {
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 48px;
+            gap: 24px;
+        }
+
+        .header-left h1 {
+            font-size: 30px;
+            font-weight: 500;
+            margin-bottom: 2px;
+            color: #000;
+        }
+
+        .header-left .subtitle {
+            font-size: 15px;
+            color: #000;
+            margin-bottom: 8px;
+        }
+
+        .header-left .info {
+            font-size: 15px;
+            color: #505056;
+            font-weight: 300;
+        }
+
+        .header-right {
+            text-align: right;
+            flex-shrink: 0;
+            width: 150px;
+            padding-left: 20px;
+        }
+
+        .header-right .member-text {
+            font-size: 10px;
+            color: #959595;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        .header-right img {
+            height: 48px;
+            max-width: 150px;
+            object-fit: contain;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section h2 {
+            font-size: 14px;
+            font-weight: 300;
+            color: #ea1b3d;
+            margin-bottom: 10px;
+        }
+
+        .section p {
+            color: #505056;
+            font-size: 15px;
+            text-align: justify;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        .section p.overview-text {
+            text-align: justify;
+        }
+
+        .section p.label {
+            color: #505056;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .section p.value {
+            margin-bottom: 16px;
+        }
+
+        .project-section {
+            margin-bottom: 24px;
+        }
+
+        .responsibilities-list {
+            list-style: disc;
+            color: #505056;
+        }
+
+        .tools-list {
+            list-style: disc;
+            color: #505056;
+        }
+
+        .skills-list {
+            list-style: none;
+            color: #505056;
+        }
+
+        .name {
+            font-weight: 400;
+        }
+
+        .responsibilities-list li {
+            margin-bottom: 4px;
+            text-align: justify;
+            line-height: 1.5;
+            font-size: 15px;
+            font-weight: 300;
+            margin-left: 24px;
+        }
+
+        .tools-list li {
+            text-align: justify;
+            line-height: 1.5;
+            font-size: 15px;
+            font-weight: 300;
+            margin-left: 24px;
+            margin-bottom: 4px;
+        }
+
+        .skills-list li {
+            text-align: justify;
+            line-height: 1.5;
+            font-size: 15px;
+            font-weight: 300;
+            margin-bottom: 4px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 24px 16px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-bottom: 32px;
+            }
+
+            .header-left h1 {
+                font-size: 30px;
+            }
+
+            .header-left .subtitle {
+                font-size: 21px;
+            }
+
+            .header-left .info {
+                font-size: 17px;
+            }
+
+            .header-right {
+                text-align: left;
+                margin-top: 16px;
+            }
+
+            .section {
+                margin-bottom: 24px;
+            }
+
+            .section h2 {
+                font-size: 21px;
+            }
+
+            .section p {
+                font-size: 17px;
+            }
+
+            .responsibilities-list {
+                padding-left: 20px;
+            }
+
+            .responsibilities-list li {
+                font-size: 17px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px 12px;
+            }
+
+            .header {
+                margin-bottom: 24px;
+            }
+
+            .header-left h1 {
+                font-size: 28px;
+            }
+
+            .header-left .subtitle {
+                font-size: 19px;
+            }
+
+            .header-left .info {
+                font-size: 16px;
+            }
+
+            .header-right img {
+                height: 36px;
+            }
+
+            .section {
+                margin-bottom: 20px;
+            }
+
+            .section h2 {
+                font-size: 19px;
+                margin-bottom: 10px;
+            }
+
+            .section p {
+                font-size: 16px;
+                line-height: 1.6;
+            }
+
+            .experience-list {
+                padding-left: 18px;
+            }
+
+            .experience-list li {
+                font-size: 16px;
+                margin-bottom: 10px;
+            }
+        }
+
+        .section-container {
+            padding-right: 24px;
+        }
+
+        @media print {
+            body {
+                padding: 22px;
+            }
+
+            .header {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <div>&nbsp;</div>
+                <h1 class="name">{{ personal_information.full_name }}</h1>
+                <p class="subtitle">{{ personal_information.current_position }}</p>
+                <p class="info">{{ personal_information.years_of_experience }} years of Industry Experience</p>
+                <p class="info">{{ personal_information.specialization }}</p>
+            </div>
+            <div class="header-right">
+                <div class="member-text">A PROUD MEMBER OF</div>
+                <img src="./infobeans_logo.png" alt="InfoBeans">
+            </div>
+        </div>
+
+        <!-- Overview -->
+        <div class="section-container">
+            {% if overview %}
+            <div class="section">
+                <h2>Overview</h2>
+                <p class="overview-text">{{ overview }}</p>
+            </div>
+            {% endif %}
+
+            <!-- Education & Training -->
+            {% if education %}
+            <div class="section">
+                <h2>Education & Training</h2>
+                {% for edu in education %}
+                <p>{{ edu }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Skills -->
+            {% if skills %}
+            <div class="section">
+                <h2>Skills</h2>
+                <ul class="skills-list">
+                    {% for skill in skills %}
+                    <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <!-- Tools/Certifications -->
+            {% if tools_and_certifications %}
+            <div class="section">
+                <h2>Tools/Certifications</h2>
+                <ul class="tools-list">
+                    {% for cert in tools_and_certifications %}
+                    <li>{{ cert }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <!-- Projects/Experience -->
+            {% if projects %}
+            <div class="section">
+                <h2>Projects/Experience</h2>
+                {% for project in projects %}
+                <div class="project-section">
+                    <p class="label">{{ project.project_name }}</p>
+                    {% if project.role %}
+                    <p class="value">{{ project.role }}</p>
+                    {% endif %}
+
+                    {% if project.period %}
+                    <p class="label">Duration</p>
+                    <p class="value">{{ project.period }}</p>
+                    {% endif %}
+
+                    {% if project.achievements %}
+                    <p class="label">Role and Responsibilities</p>
+                    <ul class="responsibilities-list">
+                        {% for achievement in project.achievements %}
+                        <li>{{ achievement }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Languages -->
+            {% if languages %}
+            <div class="section">
+                <h2>Languages</h2>
+                <ul class="skills-list">
+                    {% for language in languages %}
+                    <li>{{ language }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>
